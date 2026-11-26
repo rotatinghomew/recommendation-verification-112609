@@ -1,0 +1,84 @@
+{
+  "students": [
+    {
+      "id": "stu-8",
+      "name": "林津"
+    },
+    {
+      "id": "stu-9",
+      "name": "赵岛"
+    }
+  ],
+  "openings": [
+    {
+      "id": "post-device",
+      "employer": "factory"
+    },
+    {
+      "id": "post-qa",
+      "employer": "factory"
+    },
+    {
+      "id": "post-ops",
+      "employer": "cooperative"
+    }
+  ],
+  "letters": [
+    {
+      "id": "rl-41",
+      "student": "stu-8",
+      "practice": "pr-17",
+      "signer": "teacher-2",
+      "signed_at": "2026-10-15",
+      "excerpt": "负责核对传感器的台架记录"
+    },
+    {
+      "id": "rl-42",
+      "student": "stu-8",
+      "practice": "pr-17",
+      "signer": "teacher-3",
+      "signed_at": "2026-10-16",
+      "excerpt": "整理交接单并在现场说明异常"
+    },
+    {
+      "id": "rl-51",
+      "student": "stu-9",
+      "practice": "pr-21",
+      "signer": "teacher-4",
+      "signed_at": "2026-10-19",
+      "excerpt": "按客户交单顺序处理质检复查"
+    }
+  ],
+  "department_staff": [
+    {
+      "actor": "dept-1",
+      "practice": [
+        "pr-17"
+      ]
+    },
+    {
+      "actor": "dept-2",
+      "practice": [
+        "pr-21"
+      ]
+    }
+  ],
+  "disclosure_requests": [
+    {
+      "id": "vfy-41",
+      "student": "stu-8",
+      "opening": "post-device",
+      "letter": "rl-41",
+      "basis": "identity",
+      "max_claims": 1
+    },
+    {
+      "id": "vfy-42",
+      "student": "stu-8",
+      "opening": "post-qa",
+      "letter": "rl-41",
+      "basis": "excerpt",
+      "max_claims": 1
+    }
+  ]
+}

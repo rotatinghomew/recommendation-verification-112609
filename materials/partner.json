@@ -1,0 +1,193 @@
+{
+  "name": "recommendation-verification",
+  "feeds": {
+    "faculty": [
+      {
+        "sequence": 1,
+        "visible_at": 0,
+        "kind": "employment",
+        "data": {
+          "proof": "emp-2",
+          "teacher": "teacher-2",
+          "department": "dept-1",
+          "from": "2026-06-01",
+          "to": "2026-12-31"
+        }
+      },
+      {
+        "sequence": 2,
+        "visible_at": 0,
+        "kind": "delegation",
+        "data": {
+          "proof": "del-2",
+          "teacher": "teacher-2",
+          "authorizer": "dept-1",
+          "student": "stu-8",
+          "practice": "pr-17",
+          "from": "2026-10-12",
+          "to": "2026-10-20"
+        }
+      },
+      {
+        "sequence": 3,
+        "visible_at": 0,
+        "kind": "employment",
+        "data": {
+          "proof": "emp-3",
+          "teacher": "teacher-3",
+          "department": "dept-1",
+          "from": "2026-01-01",
+          "to": "2026-12-31"
+        }
+      },
+      {
+        "sequence": 4,
+        "visible_at": 0,
+        "kind": "employment",
+        "data": {
+          "proof": "emp-4",
+          "teacher": "teacher-4",
+          "department": "dept-2",
+          "from": "2026-01-01",
+          "to": "2026-12-31"
+        }
+      },
+      {
+        "sequence": 5,
+        "visible_at": 3,
+        "kind": "correction",
+        "data": {
+          "proof": "emp-2r",
+          "supersedes": "emp-2",
+          "teacher": "teacher-2",
+          "department": "dept-1",
+          "from": "2026-11-01",
+          "to": "2026-12-31"
+        }
+      },
+      {
+        "sequence": 6,
+        "visible_at": 4,
+        "kind": "delegation_invalid",
+        "data": {
+          "proof": "del-2",
+          "department": "dept-1",
+          "student": "stu-8",
+          "practice": "pr-17",
+          "reason": "授权只分配给另一位教师"
+        }
+      }
+    ],
+    "placements": [
+      {
+        "sequence": 1,
+        "visible_at": 0,
+        "kind": "posting",
+        "data": {
+          "id": "post-device",
+          "site": "career-web",
+          "needs_candidate_acceptance": true
+        }
+      },
+      {
+        "sequence": 2,
+        "visible_at": 0,
+        "kind": "posting",
+        "data": {
+          "id": "post-qa",
+          "site": "career-web",
+          "needs_candidate_acceptance": false
+        }
+      },
+      {
+        "sequence": 3,
+        "visible_at": 3,
+        "kind": "citation",
+        "data": {
+          "verification": "vfy-41",
+          "opening": "post-device",
+          "claim": "claim-41",
+          "at": "2026-11-28T10:10:00+08:00"
+        }
+      }
+    ]
+  },
+  "actions": {
+    "submit-verification": {
+      "fields": [
+        "opening",
+        "basis",
+        "proof"
+      ],
+      "default": {
+        "status": "proposed",
+        "final_status": "ready",
+        "finish": 1
+      },
+      "overrides": {
+        "vfy-42": {
+          "reveal": 2,
+          "finish": 3
+        }
+      }
+    },
+    "claim-result": {
+      "fields": [
+        "verification",
+        "opening",
+        "payload_ref"
+      ],
+      "default": {
+        "status": "received",
+        "final_status": "claimed",
+        "finish": 1
+      },
+      "overrides": {
+        "vfy-41": {
+          "reveal": 2,
+          "finish": 3
+        }
+      }
+    },
+    "withdraw-verification": {
+      "fields": [
+        "verification",
+        "submission_request"
+      ],
+      "default": {
+        "status": "received",
+        "final_status": "withdrawn",
+        "finish": 1
+      },
+      "overrides": {
+        "vfy-41": {
+          "reveal": 2,
+          "finish": 3
+        },
+        "vfy-42": {
+          "status": "already_claimed",
+          "final_status": "already_claimed",
+          "finish": 0
+        }
+      }
+    },
+    "notice-invalid": {
+      "fields": [
+        "opening",
+        "verification",
+        "claim"
+      ],
+      "default": {
+        "status": "received",
+        "final_status": "notified",
+        "finish": 1
+      },
+      "overrides": {
+        "vfy-41": {
+          "reveal": 2,
+          "finish": 3
+        }
+      }
+    }
+  }
+}
